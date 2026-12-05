@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tolbo0990.github.io/ehsan-studio/sitemap.xml
