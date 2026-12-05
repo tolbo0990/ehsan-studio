@@ -538,21 +538,19 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
   .o-run span,.n-wheel,.kicker .dot{animation:none!important}
 }
+#siteMenu{position:relative;margin-left:auto}#siteMenu summary{cursor:pointer;list-style:none}#siteMenu summary::-webkit-details-marker{display:none}#siteMenu nav{position:absolute;right:0;top:calc(100% + 8px);width:215px;max-height:70vh;overflow:auto;display:grid;padding:8px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--lift)}#siteMenu nav a{padding:9px 12px;color:var(--ink);text-decoration:none;border-radius:6px}#siteMenu nav a:hover,#siteMenu nav a:focus-visible{background:var(--blue-soft)}.bar>a.btn{margin-left:0}.cart-item,#cartSummary{padding:clamp(16px,3vw,30px);border:1px solid var(--rule);border-radius:14px;background:var(--sheet);margin:14px 0}.cart-item p,#cartSplit{white-space:pre-line}.cart-item,#cartText{overflow-wrap:anywhere}.cart-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}#cartTotal{font-size:1.55rem}#cartText{white-space:pre-wrap}#korzina .wrap{max-width:900px}@media(max-width:540px){.bar{gap:6px}.bar .btn-sm{padding-inline:9px}#siteMenu nav{right:-55px}}
 </style>
 </head>
 <body>
 <header class="top" id="topbar">
   <div class="wrap bar">
     <a class="logo" href="#start" aria-label="Ehsan Studio, наверх"><span class="logo-mark" aria-hidden="true">E</span><span class="logo-name">Ehsan<span class="logo-path">/studio</span></span></a>
-    <nav class="main" aria-label="Разделы">
-      <a href="#uslugi">Услуги</a>
-      <a href="#ceny">Цены</a>
-      <a href="#bezopasnost">Тест на взлом</a>
-      <a href="#process">Как работаю</a>
-      <a href="#zakaz">Расчёт</a>
-      <a href="#voprosy">Вопросы</a>
-    </nav>
-    <a class="btn btn-signal btn-sm" href="https://wa.me/79966004550" target="_blank" rel="noopener"><span class="hide-s">Написать в WhatsApp</span><span class="show-s">WhatsApp</span></a>
+    <details id="siteMenu"><summary class="btn btn-line btn-sm">☰ Меню</summary>
+      <nav aria-label="Меню сайта">
+        <a href="#uslugi">Услуги</a><a href="#ceny">Цены</a><a href="#bezopasnost">Проверка безопасности</a><a href="#process">Как работаю</a><a href="#zakaz">Рассчитать заказ</a><a href="#korzina">Моя корзина</a><a href="#voprosy">Вопросы</a><a href="#kontakty">Контакты</a>
+      </nav>
+    </details>
+    <a class="btn btn-signal btn-sm" href="#korzina">Корзина <span id="cartCount">0</span></a>
   </div>
   <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </header>
@@ -569,7 +567,7 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
           <a class="btn btn-line" href="#uslugi">Услуги тестирования</a>
           <a class="btn btn-line" href="#ceny">Смотреть цены</a>
         </div>
-        <p class="micro">Без предоплаты · Работаю по договору · Код и домен ваши</p>
+        <p class="micro">20% до начала работ · 80% после завершения · Код и домен ваши</p>
       </div>
 
       <div class="bench-wrap reg">
@@ -650,7 +648,7 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
         <div><dt>5 лет</dt><dd>в разработке сайтов и платформ</dd></div>
         <div><dt>48 ч</dt><dd>на бесплатное демо</dd></div>
         <div><dt>−30%</dt><dd>к средним ценам рынка</dd></div>
-        <div><dt>0 ₽</dt><dd>предоплаты до одобрения демо</dd></div>
+        <div><dt>20%</dt><dd>до начала работ по договору</dd></div>
       </dl>
     </div>
   </section>
@@ -930,8 +928,8 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
         <ol class="log">
           <li class="rv" style="--i:0"><span class="node" aria-hidden="true"></span><span class="log-meta"><code>init</code>a1f9c3e</span><h3>Заявка</h3><p>Присылаете ссылку на сайт или Instagram. Уточняю задачу.</p><span class="dur">5 минут</span></li>
           <li class="rv" style="--i:1"><span class="node" aria-hidden="true"></span><span class="log-meta"><code>feat</code>7d2b04f</span><h3>Бесплатное демо</h3><p>Делаю рабочую версию нового сайта на ваших текстах и фото. Вы ничего не платите.</p><span class="dur">до 48 часов</span></li>
-          <li class="rv" style="--i:2"><span class="node" aria-hidden="true"></span><span class="log-meta"><code>fix</code>c35e9a1</span><h3>Договор и правки</h3><p>Подписываем договор, вы платите 50%. Вношу правки, пока всё не устроит.</p><span class="dur">2–5 дней</span></li>
-          <li class="rv" style="--i:3"><span class="node" aria-hidden="true"></span><span class="log-meta"><code>deploy</code>0e8f6d2</span><h3>Запуск</h3><p>Проверяю сайт на уязвимости, подключаю домен и заявки. Вы платите оставшиеся 50%.</p><span class="dur">1 день</span></li>
+          <li class="rv" style="--i:2"><span class="node" aria-hidden="true"></span><span class="log-meta"><code>fix</code>c35e9a1</span><h3>Договор и правки</h3><p>Подписываем договор, вы вносите 20% до начала работ. Вношу правки, пока всё не устроит.</p><span class="dur">2–5 дней</span></li>
+          <li class="rv" style="--i:3"><span class="node" aria-hidden="true"></span><span class="log-meta"><code>deploy</code>0e8f6d2</span><h3>Запуск</h3><p>Проверяю сайт на уязвимости, подключаю домен и заявки. Вы платите оставшиеся 80%.</p><span class="dur">1 день</span></li>
         </ol>
         <p class="after-log">После запуска 30 дней бесплатно правлю мелочи.</p>
       </div>
@@ -948,7 +946,7 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
       </div>
       <ul class="guar">
         <li class="rv" style="--i:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5" stroke-linecap="round"/></svg><h3>Договор</h3><p>Цена и сроки фиксируются до начала работы.</p></li>
-        <li class="rv" style="--i:1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg><h3>Оплата частями</h3><p>0 ₽ до демо. 50% после одобрения, 50% после запуска.</p></li>
+        <li class="rv" style="--i:1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg><h3>Оплата частями</h3><p>20% до начала работ, 80% после завершения</p></li>
         <li class="rv" style="--i:2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2"/></svg><h3>Всё оформлено на вас</h3><p>Домен, хостинг, код и доступы принадлежат вам.</p></li>
         <li class="rv" style="--i:3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg><h3>Проверка безопасности</h3><p>Перед запуском каждый сайт проходит проверку на уязвимости.</p></li>
         <li class="rv" style="--i:4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3l3.6 3.6M14.1 14.1l3.6 3.6M17.7 6.3l-3.6 3.6M9.9 14.1l-3.6 3.6"/></svg><h3>30 дней поддержки</h3><p>Бесплатно правлю мелочи после запуска.</p></li>
@@ -968,7 +966,7 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
       <div class="sec-head wide rv">
         <p class="eyebrow"><span class="hash">#zakaz</span>Расчёт</p>
         <h2 id="h-order">Рассчитайте проект за минуту</h2>
-        <p>Выберите услугу и пакет. Смета и сроки посчитаются сразу. Заявка уйдёт мне в WhatsApp или Telegram.</p>
+        <p>Выберите услугу и пакет. Смета и сроки посчитаются сразу. Добавьте услуги в корзину и отправьте общую заявку в WhatsApp или Telegram.</p>
       </div>
       <div class="order">
         <form class="cfg" id="cfg" novalidate>
@@ -997,17 +995,12 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
           </fieldset>
 
           <fieldset class="step" data-step="4" hidden>
-            <legend>Куда прислать ответ?</legend>
+            <legend>Детали заказа (по желанию)</legend>
             <div class="fields">
               <label class="field" for="f-name">Как вас зовут<input id="f-name" name="name" autocomplete="name" placeholder="Анна"></label>
               <label class="field" for="f-biz">Название бизнеса<input id="f-biz" name="biz" autocomplete="organization" placeholder="Салон «Лаванда»"></label>
               <label class="field full" for="f-link">Сайт или Instagram<input id="f-link" name="link" placeholder="site.ru или @account"></label>
-              <div class="field full"><span>Где удобнее общаться</span>
-                <div class="seg" role="radiogroup" aria-label="Мессенджер">
-                  <label><input type="radio" name="ch" id="ch-wa" value="wa" checked><span>WhatsApp</span></label>
-                  <label><input type="radio" name="ch" id="ch-tg" value="tg"><span>Telegram</span></label>
-                </div>
-              </div>
+
               <label class="field full" for="f-msg">Комментарий<textarea id="f-msg" name="msg" placeholder="Что не нравится в текущем сайте?"></textarea></label>
               <p class="err full" id="f-err" role="alert" hidden>Напишите имя или название бизнеса. Так я пойму, к кому обращаться.</p>
             </div>
@@ -1028,31 +1021,30 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
             <dl class="pay">
               <div><dt>Срок</dt><dd id="billDays">7&nbsp;дней</dd></div>
               <div><dt>Бесплатно</dt><dd id="billFree">демо лендинга</dd></div>
-              <div class="full"><dt>Оплата</dt><dd id="billPay">50% после одобрения демо, 50% после запуска</dd></div>
+              <div class="full"><dt>Оплата</dt><dd id="billPay">20% до начала — 3 000 ₽ · 80% после завершения — 12 000 ₽</dd></div>
             </dl>
-            <button class="btn btn-signal wide" id="buildBtn" type="button">Сформировать заявку</button>
+            <button class="btn btn-signal wide" id="buildBtn" type="button">Добавить в корзину</button>
             <p class="bill-hint" id="billHint">Вы ничего не платите, пока не увидите демо.</p>
             <span class="sr" id="liveTotal" aria-live="polite"></span>
-          </div>
-          <div class="tool blog" id="billLog" hidden>
-            <ol class="blog-lines" id="logLines" aria-live="polite"></ol>
-            <div class="blog-res" id="logRes" hidden>
-              <h3>Заявка <span id="resNo">EHS</span> готова</h3>
-              <p>Отправьте её мне в один клик. Текст заявки ниже.</p>
-              <div class="res-acts">
-                <a class="btn btn-signal" id="waLink" href="https://wa.me/79966004550" target="_blank" rel="noopener">Отправить в WhatsApp</a>
-                <a class="btn btn-tool" id="tgLink" href="https://t.me/Ehsandin8" target="_blank" rel="noopener">Открыть Telegram</a>
-              </div>
-              <pre class="order-text" id="orderText"></pre>
-              <div class="res-acts"><button class="btn btn-tool btn-sm" id="copyOrder" type="button">Скопировать текст</button></div>
-              <p id="tgNote" hidden>Если текст не появился в Telegram, нажмите «Скопировать текст» и вставьте его в чат.</p>
-              <button class="linkish" id="editOrder" type="button">Изменить заявку</button>
-            </div>
           </div>
         </aside>
       </div>
     </div>
   </section>
+
+  <section id="korzina" class="sec" aria-labelledby="cartTitle"><div class="wrap">
+    <h2 id="cartTitle">Моя корзина</h2>
+    <p>Проверьте состав заказа. До начала работ оплачивается 20% согласованной стоимости, после завершения — 80%.</p>
+    <p id="cartEmpty">Пока пусто. Выберите услугу и нажмите «Добавить в корзину».</p>
+    <div id="cartItems"></div>
+    <div id="cartSummary" hidden><h3>Расчётная стоимость <strong id="cartTotal"></strong></h3><p id="cartSplit"></p>
+      <p>Отправьте заявку для согласования стоимости и сроков.</p>
+      <div class="cart-controls"><a id="cartWA" class="btn btn-signal" target="_blank" rel="noopener">Отправить в WhatsApp</a><a id="cartTG" class="btn btn-line" target="_blank" rel="noopener">Отправить в Telegram</a>
+      <button id="copyCart" class="btn btn-line" type="button">Скопировать заявку</button></div><details><summary>Текст заявки</summary><pre id="cartText"></pre></details>
+    </div>
+    <a href="#ceny" class="btn btn-line" id="shopMore">Выбрать услуги и цены</a>
+    <p id="cartNotice" role="status">Корзина сохраняется в этом браузере. Изменения после отправки согласуйте в переписке.</p>
+  </div></section>
 
   <section class="sec" id="voprosy" aria-labelledby="h-faq">
     <div class="wrap">
@@ -1063,7 +1055,7 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
       <div class="faq">
         <details><summary>Демо правда бесплатное?<span class="pm" aria-hidden="true"></span></summary><p>Да. Я делаю демо за свой счёт. Если оно вам не понравится, вы ничего не платите и ничего не должны.</p></details>
         <details><summary>Почему цены на 30% ниже рынка?<span class="pm" aria-hidden="true"></span></summary><p>Я работаю напрямую, без менеджеров, офиса и наценки агентства. Вы платите только за разработку.</p></details>
-        <details><summary>Как проходит оплата?<span class="pm" aria-hidden="true"></span></summary><p>Сайты и боты: 50% после того, как вы одобрили демо и подписали договор, и 50% после запуска. Тест на взлом: 50% до начала и 50% после отчёта.</p></details>
+        <details><summary>Как проходит оплата?<span class="pm" aria-hidden="true"></span></summary><p>Перед началом работ вы вносите 20% согласованной стоимости услуги. Оставшиеся 80% — после завершения. Обе суммы видны в корзине.</p></details>
         <details><summary>У меня нет сайта, только Instagram. Подойдёт?<span class="pm" aria-hidden="true"></span></summary><p>Подойдёт. Соберу сайт из ваших постов, фото и описаний услуг.</p></details>
         <details><summary>Законно ли проверять сайт на взлом?<span class="pm" aria-hidden="true"></span></summary><p>Да, если это ваш сайт и вы дали письменное согласие. Я проверяю только по договору с владельцем и никогда не тестирую чужие сайты.</p></details>
         <details><summary>Кому принадлежит сайт после запуска?<span class="pm" aria-hidden="true"></span></summary><p>Вам. Домен, хостинг, исходный код и все доступы оформляются на вас.</p></details>
@@ -1217,21 +1209,21 @@ if(!RM&&IO){var scObs=new IntersectionObserver(function(es){if(es[0].isIntersect
 
 /* калькулятор */
 var D={
-  landing:{name:'Лендинг',free:'демо лендинга',pay:'50% после одобрения демо, 50% после запуска',hint:'Вы ничего не платите, пока не увидите демо.',packs:[
+  landing:{name:'Лендинг',free:'демо лендинга',pay:'20% до начала работ, 80% после завершения',hint:'Вы ничего не платите, пока не увидите демо.',packs:[
     {id:'l5',name:'Старт',price:5000,d:[3,3],note:'до 5 блоков'},
     {id:'l10',name:'Стандарт',price:10000,d:[5,5],note:'до 8 блоков, свой дизайн'},
     {id:'l15',name:'Бизнес',price:15000,d:[7,7],note:'до 12 блоков, тексты, квиз',top:1},
     {id:'l20',name:'Премиум',price:20000,d:[10,10],note:'до 20 блоков, оплата, CRM'}]},
-  site:{name:'Сайт',free:'демо сайта',pay:'50% после одобрения демо, 50% после запуска',hint:'Вы ничего не платите, пока не увидите демо.',packs:[
+  site:{name:'Сайт',free:'демо сайта',pay:'20% до начала работ, 80% после завершения',hint:'Вы ничего не платите, пока не увидите демо.',packs:[
     {id:'s21',name:'Сайт-визитка или редизайн',price:21000,market:30000,d:[7,10],note:'3–7 страниц',top:1},
     {id:'s70',name:'Корпоративный сайт',price:70000,market:100000,d:[14,21],note:'до 15 страниц'},
     {id:'s105',name:'Интернет-магазин',price:105000,market:150000,d:[21,30],note:'каталог и оплата'}]},
-  ai:{name:'ИИ-бот',free:'демо-сценарий бота',pay:'50% после одобрения демо, 50% после запуска',hint:'Сначала покажу, как бот будет отвечать.',packs:[
+  ai:{name:'ИИ-бот',free:'демо-сценарий бота',pay:'20% до начала работ, 80% после завершения',hint:'Сначала покажу, как бот будет отвечать.',packs:[
     {id:'a14',name:'Бот для заявок',price:14000,market:20000,d:[5,5],note:'Telegram или WhatsApp'},
     {id:'a56',name:'ИИ-бот для Telegram или сайта',price:56000,market:80000,d:[10,14],note:'отвечает как менеджер',top:1},
     {id:'a140',name:'ИИ-бот на 3 канала + CRM',price:140000,market:200000,d:[21,30],note:'Telegram, VK, MAX или сайт'}]},
-  qa:{name:'Тестирование сайтов и ПО',free:'оценка объёма проверки',pay:'по договору',hint:'Согласуем сценарии и окружение перед проверкой.',packs:[{"id": "qbugs", "name": "Проверка на баги", "price": 2880, "market": 4800, "d": [1, 1], "note": "До трёх сценариев на сайте"}, {"id": "qlag", "name": "Проверка на лаги", "price": 4800, "market": 8000, "d": [2, 2], "note": "До трёх страниц или экранов"}, {"id": "qsoft", "name": "Тестирование ПО", "price": 9600, "market": 16000, "d": [3, 3], "note": "Одна сборка, до восьми сценариев"}]},
-  sec:{name:'Тест на взлом',free:'оценка объёма работ',pay:'50% до начала, 50% после отчёта',hint:'Сначала бесплатно оценю объём работ.',packs:[
+  qa:{name:'Тестирование сайтов и ПО',free:'оценка объёма проверки',pay:'20% до начала работ, 80% после завершения',hint:'Согласуем сценарии и окружение перед проверкой.',packs:[{"id": "qbugs", "name": "Проверка на баги", "price": 2880, "market": 4800, "d": [1, 1], "note": "До трёх сценариев на сайте"}, {"id": "qlag", "name": "Проверка на лаги", "price": 4800, "market": 8000, "d": [2, 2], "note": "До трёх страниц или экранов"}, {"id": "qsoft", "name": "Тестирование ПО", "price": 9600, "market": 16000, "d": [3, 3], "note": "Одна сборка, до восьми сценариев"}]},
+  sec:{name:'Тест на взлом',free:'оценка объёма работ',pay:'20% до начала работ, 80% после завершения',hint:'Сначала бесплатно оценю объём работ.',packs:[
     {id:'x10',name:'Экспресс-проверка',price:10000,d:[2,2],note:'сканирование и ручная проверка'},
     {id:'x42',name:'Тест на взлом сайта',price:42000,market:60000,d:[5,7],note:'ручной пентест',top:1},
     {id:'x105',name:'Полный пентест по OWASP',price:105000,market:150000,d:[10,14],note:'отчёт и повторная проверка'}]}
@@ -1252,13 +1244,13 @@ var shown=15000,tw=0;
 function svc(){return D[S.svc]}
 function pack(){var ps=svc().packs;for(var i=0;i<ps.length;i++){if(ps[i].id===S.pack)return ps[i]}return ps[0]}
 function packLabel(p){return S.svc==='landing'?'Лендинг «'+p.name+'»':p.name}
-function addsFor(){var pid=pack().id;return ADDS.filter(function(a){return a.on.indexOf(S.svc)>-1&&(!a.excl||a.excl.indexOf(pid)<0)})}
-function calc(){
-  var p=pack(),sum=p.price,fast=false,list=[];
-  addsFor().forEach(function(a){if(!S.adds[a.id])return;if(a.pct){fast=true;return}list.push(a);sum+=a.price||0});
+function addsFor(state=S){var pid=state.pack;return ADDS.filter(function(a){return a.on.indexOf(state.svc)>-1&&(!a.excl||a.excl.indexOf(pid)<0)})}
+function calc(state=S){
+  var p=D[state.svc].packs.find(item=>item.id===state.pack),sum=p.price,fast=false,list=[];
+  addsFor(state).forEach(function(a){if(!state.adds[a.id])return;if(a.pct){fast=true;return}list.push(a);sum+=a.price||0});
   var total=fast?Math.round(sum*1.3/500)*500:sum;
   var d=fast?[Math.ceil(p.d[0]/2),Math.ceil(p.d[1]/2)]:p.d.slice();
-  return {p:p,list:list,fast:fast,total:total,d:d,from:S.svc!=='landing'};
+  return {p:p,list:list,fast:fast,total:total,d:d,from:state.svc!=='landing'};
 }
 function renderPacks(){
   $('#packOpts').innerHTML=svc().packs.map(function(p){
@@ -1293,7 +1285,7 @@ function renderBill(){
   if(c.fast)rows+='<div><dt>Срочно</dt><dd>+30%</dd></div>';
   if(p.market)rows+='<div class="saving"><dt>'+(S.svc==='qa'?'Экономия к ориентиру':'Экономия к рынку')+'</dt><dd>−'+money(p.market-p.price)+' ₽</dd></div>';
   $('#billRows').innerHTML=rows;
-  $('#billDays').textContent=days(c.d);$('#billFree').textContent=s.free;$('#billPay').textContent=s.pay;$('#billHint').textContent=s.hint;
+  $('#billDays').textContent=days(c.d);$('#billFree').textContent=s.free;$('#billPay').textContent=payment(c.total).join(' · ');$('#billHint').textContent=s.hint;
   tweenTo(c.total,c.from);
 }
 function goStep(n,dir){
@@ -1302,7 +1294,7 @@ function goStep(n,dir){
   bars.forEach(function(b,i){b.classList.toggle('on',i<n)});
   stepLabel.textContent='Шаг '+n+' из 4 · '+STEP_NAMES[n-1];
   prevBtn.disabled=n===1;
-  nextBtn.innerHTML=(n===4?'Сформировать заявку ':'Далее ')+ARROW;
+  nextBtn.innerHTML=(n===4?(editing?'Сохранить изменения ':'Добавить в корзину '):'Далее ')+ARROW;
 }
 prevBtn.addEventListener('click',function(){goStep(S.step-1,-1)});
 nextBtn.addEventListener('click',function(){if(S.step<4)goStep(S.step+1,1);else build()});
@@ -1315,64 +1307,100 @@ $('#cfg').addEventListener('change',function(e){
 $('#cfg').addEventListener('submit',function(e){e.preventDefault()});
 $$('[data-pick]').forEach(function(b){
   b.addEventListener('click',function(){
-    var v=b.getAttribute('data-pick').split(':');S.svc=v[0];S.pack=v[1];
+    endEdit();S.adds={};var v=b.getAttribute('data-pick').split(':');S.svc=v[0];S.pack=v[1];
     var r=document.getElementById('svc-'+v[0]);if(r)r.checked=true;
-    renderPacks();renderAdds();renderBill();goStep(2,1);showBill();
+    renderPacks();renderAdds();renderBill();goStep(2,1);
     if(b.tagName!=='A')document.getElementById('zakaz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
   });
 });
 function val(id){return (document.getElementById(id).value||'').trim()}
-function orderNo(){var d=new Date();return 'EHS-'+('0'+d.getDate()).slice(-2)+('0'+(d.getMonth()+1)).slice(-2)+'-'+(10+Math.floor(Math.random()*90))}
-function orderText(no,c){
-  var L=['Здравствуйте! Заявка '+no,'Услуга: '+packLabel(c.p),'Смета: '+(c.from?'от ':'')+money(c.total)+' ₽, срок '+days(c.d)];
-  var extra=c.list.map(function(a){return a.name}).concat(c.fast?['Срочно']:[]);
-  if(extra.length)L.push('Дополнительно: '+extra.join(', '));
-  var n=val('f-name'),b=val('f-biz'),l=val('f-link'),m=val('f-msg');
-  if(n)L.push('Имя: '+n);if(b)L.push('Бизнес: '+b);if(l)L.push('Сайт или Instagram: '+l);if(m)L.push('Комментарий: '+m);
-  return L.join('\n').replace(/ /g,' ');
+const cartKey='ehsan-studio.cart.v1';
+const fields=['f-name','f-biz','f-link','f-msg'];
+let editing=null;
+function readCart(){
+  try{
+    const rows=JSON.parse(localStorage.getItem(cartKey)||'[]');
+    return Array.isArray(rows)?rows.filter(row=>row && typeof row.id==='string' && Object.hasOwn(D,row.svc) && D[row.svc].packs.some(p=>p.id===row.pack) && row.adds && row.fields && Number.isSafeInteger(row.qty) && row.qty>=1 && row.qty<=99):[];
+  }catch(e){return []}
 }
-var billIn=$('#billIn'),billLog=$('#billLog'),logLines=$('#logLines'),logRes=$('#logRes');
-function showBill(){billLog.hidden=true;billIn.hidden=false}
+let cart=readCart();
+function persist(){
+  try{localStorage.setItem(cartKey,JSON.stringify(cart))}
+  catch(e){$('#cartNotice').textContent='Хранилище браузера недоступно. Корзина сохранится только до закрытия страницы.'}
+  renderCart();
+}
+function rub(n){return money(n)+' ₽'}
+function breakdown(c){
+  const lines=[c.p.name+' — '+rub(c.p.price)];
+  c.list.forEach(a=>lines.push(a.name+' — '+(a.price?rub(a.price):'по согласованию, отдельно')));
+  if(c.fast)lines.push('Срочность — '+rub(c.total-c.p.price-c.list.reduce((sum,a)=>sum+(a.price||0),0)));
+  return lines;
+}
+function payment(total){
+  const advance=Math.round(total*.2);
+  return ['20% до начала работ — '+rub(advance),'80% после завершения — '+rub(total-advance)]
+}
+function renderCart(){
+  const list=$('#cartItems');list.replaceChildren();
+  let total=0;const message=['Здравствуйте! Хочу согласовать заказ.'];
+  function element(tag,text,parent){const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el}
+  cart.forEach((row,index)=>{
+    const c=calc(row),subtotal=c.total*row.qty;
+    total+=subtotal;
+    const card=element('article','',list);card.className='cart-item';
+    element('h3',D[row.svc].name+' · '+c.p.name,card);
+    const lines=breakdown(c);
+    element('p',lines.join('\n'),card);
+    const summary=row.qty+' × '+rub(c.total)+' = '+rub(subtotal);
+    element('strong',summary,card);
+    message.push('',(index+1)+'. '+D[row.svc].name+' · '+c.p.name,...lines,summary);
+    const captions=['Имя','Компания','Ссылка','Комментарий'];
+    fields.forEach((key,i)=>{if(row.fields[key]){const line=captions[i]+': '+row.fields[key];element('div',line,card);message.push(line)}});
+    const controls=element('div','',card);controls.className='cart-controls';
+    function action(label,fn,disabled=false){const b=element('button',label,controls);b.type='button';b.className='btn btn-line btn-sm';b.disabled=disabled;b.onclick=fn;return b}
+    action('−',()=>{row.qty--;persist()},row.qty===1).setAttribute('aria-label','Уменьшить количество: '+c.p.name);
+    element('span',row.qty+' шт.',controls);
+    action('+',()=>{row.qty++;persist()},row.qty===99).setAttribute('aria-label','Увеличить количество: '+c.p.name);
+    action('Изменить',()=>{
+      editing=row.id;S.svc=row.svc;S.pack=row.pack;S.adds={...row.adds};
+      fields.forEach(key=>document.getElementById(key).value=row.fields[key]||'');
+      $('#svc-'+row.svc).checked=true;renderPacks();renderAdds();renderBill();goStep(2,1);
+      $('#buildBtn').textContent='Сохранить изменения';location.hash='zakaz';
+    });
+    action('Удалить',()=>{cart=cart.filter(item=>item.id!==row.id);if(editing===row.id)endEdit();persist()});
+  });
+  const count=cart.reduce((sum,row)=>sum+row.qty,0);
+  $('#cartCount').textContent=count;$('#cartEmpty').hidden=!!count;$('#cartSummary').hidden=!count;
+  const amounts=payment(total);$('#cartTotal').textContent=rub(total);$('#cartSplit').textContent=amounts.join('\n');
+  message.push('','Расчётная стоимость — '+rub(total),...amounts);
+  const text=message.join('\n');$('#cartText').textContent=text;
+  $('#cartWA').href='https://wa.me/79966004550?text='+encodeURIComponent(text);
+  $('#cartTG').href='https://t.me/Ehsandin8?text='+encodeURIComponent(text);
+}
+function endEdit(){editing=null;$('#buildBtn').textContent='Добавить в корзину';if(S.step===4)goStep(4,1)}
 function build(){
-  if(!val('f-name')&&!val('f-biz')){
-    if(S.step!==4)goStep(4,1);
-    $('#f-err').hidden=false;$('#f-name').focus({preventScroll:true});
-    $('#cfg').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
-    return;
-  }
-  $('#f-err').hidden=true;runBuild();
-}
-function runBuild(){
-  var c=calc(),no=orderNo(),text=orderText(no,c),ch=(document.querySelector('input[name=ch]:checked')||{}).value||'wa';
-  $('#billNo').textContent=no;$('#resNo').textContent=no;$('#orderText').textContent=text;
-  var wa=$('#waLink'),tg=$('#tgLink');
-  wa.href='https://wa.me/79966004550?text='+encodeURIComponent(text);
-  tg.href='https://t.me/Ehsandin8?text='+encodeURIComponent(text);
-  wa.className='btn '+(ch==='wa'?'btn-signal':'btn-tool');tg.className='btn '+(ch==='tg'?'btn-signal':'btn-tool');
-  if(ch==='tg')wa.parentNode.insertBefore(tg,wa);else wa.parentNode.insertBefore(wa,tg);
-  $('#tgNote').hidden=true;
-  var steps=[['$ ehsan order --new','cmd',''],['Проверяю данные','','✓'],['Считаю смету','','✓ '+(c.from?'от ':'')+money(c.total)+' ₽'],['Планирую сроки','','✓ '+days(c.d)],['Готовлю техническое задание','','✓'],['Заявка '+no+' готова','done','']];
-  billIn.hidden=true;billLog.hidden=false;logLines.innerHTML='';logRes.hidden=true;
-  var i=0;
-  (function line(){
-    if(i>=steps.length){logRes.hidden=false;return}
-    var s=steps[i++],li=document.createElement('li');li.className=s[1];
-    li.innerHTML=(s[1]==='cmd'?'':(s[1]==='done'?'✓ ':'→ '))+'<span>'+s[0]+'</span>'+(s[2]?'<span class="okm">'+s[2]+'</span>':'');
-    logLines.appendChild(li);
-    if(RM)line();else setTimeout(line,i===1?380:470);
-  })();
-  if(window.innerWidth<980)billLog.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+  const contact=Object.fromEntries(fields.map(key=>[key,val(key)]));
+  const existing=cart.find(row=>row.id===editing);
+  const row={id:existing?existing.id:crypto.randomUUID(),qty:existing?existing.qty:1,svc:S.svc,pack:S.pack,adds:{...S.adds},fields:contact};
+  if(existing)cart[cart.indexOf(existing)]=row;else cart.push(row);
+  endEdit();persist();location.hash='korzina';
 }
 $('#buildBtn').addEventListener('click',build);
-$('#editOrder').addEventListener('click',showBill);
+$('#copyCart').onclick=function(){copyText($('#cartText').textContent,this,$('#cartText'))};
+$('#shopMore').onclick=function(){endEdit();S.adds={};fields.forEach(key=>document.getElementById(key).value='');renderAdds();renderBill();goStep(1,1)};
+window.addEventListener('storage',e=>{if(e.key===cartKey||e.key===null){cart=readCart();endEdit();renderCart()}});
+renderCart();
+const menu=$('#siteMenu');
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>menu.open=false));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+
 function copyText(text,btn,sel){
   var old=btn.textContent;
   function ok(){btn.textContent='Скопировано';setTimeout(function(){btn.textContent=old},1600)}
   function bad(){if(sel){var r=document.createRange();r.selectNodeContents(sel);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}btn.textContent='Текст выделен';setTimeout(function(){btn.textContent=old},2200)}
   try{navigator.clipboard.writeText(text).then(ok,bad)}catch(e){bad()}
 }
-$('#copyOrder').addEventListener('click',function(){var pre=$('#orderText');copyText(pre.textContent,this,pre)});
-$('#tgLink').addEventListener('click',function(){var t=$('#orderText').textContent;try{navigator.clipboard.writeText(t).catch(function(){})}catch(e){}$('#tgNote').hidden=false});
 $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copyText(b.getAttribute('data-copy'),b,b.closest('.ch').querySelector('.ch-v'))})});
 
 var checked=document.querySelector('input[name=svc]:checked');if(checked&&checked.value!==S.svc){S.svc=checked.value;S.pack=(svc().packs.filter(function(p){return p.top})[0]||svc().packs[0]).id}
