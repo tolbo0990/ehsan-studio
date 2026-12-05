@@ -671,17 +671,51 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
     <div class="wrap">
       <div class="sec-head wide rv">
         <p class="eyebrow"><span class="hash">#ceny</span>Цены</p>
-        <h2 id="h-ceny">На 30% ниже рынка. Демо бесплатно.</h2>
-        <p>Цена фиксируется в договоре и не меняется. Вы платите 50% после одобрения демо и 50% после запуска.</p>
+        <h2 id="h-ceny">Цены на разработку и тестирование</h2>
+        <p>Для сайтов и ботов демо бесплатно. Для тестирования заранее согласуем объём проверки и стоимость отчёта. <a href="#qa">Посмотреть цены на QA</a>.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Категории услуг">
         <button role="tab" id="t-landing" aria-controls="p-landing" aria-selected="true">Лендинги</button>
         <button role="tab" id="t-site" aria-controls="p-site" aria-selected="false" tabindex="-1">Сайты и магазины</button>
         <button role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" tabindex="-1">ИИ-боты</button>
         <button role="tab" id="t-sec" aria-controls="p-sec" aria-selected="false" tabindex="-1">Тест на взлом</button>
+        <button role="tab" id="t-qa" aria-controls="p-qa" aria-selected="false" tabindex="-1">Баги, лаги и ПО</button>
         <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
       </div>
 
+      <div class="panel" id="p-qa" role="tabpanel" aria-labelledby="t-qa" hidden>
+        <h3 id="qa" style="scroll-margin-top:85px">Тестирование сайтов и программ</h3>
+        <p>960 ₽ за час — на 40% ниже средней ставки веб-тестировщика по <a href="https://workspace.ru/testing-website/">данным Workspace</a> (1 600 ₽/ч, декабрь 2026). Цены ниже рассчитаны для указанного числа часов.</p>
+        <div class="plans three">
+          <article class="plan">
+            <div class="plan-top"><h3>Проверка на баги</h3></div>
+            <p class="plan-desc">Проверю формы, кнопки и переходы на компьютере и телефоне.</p>
+            <div class="price"><span class="from">от</span>2&nbsp;880<span class="cur">₽</span></div>
+            <p class="market"><s>ориентир 4&nbsp;800 ₽</s><span class="save">−40%</span></p>
+            <p class="plan-meta">3 ч работы · До трёх сценариев на сайте</p>
+            <ul class="ticks"><li>Список ошибок с приоритетами и шагами для повторения</li></ul>
+            <button type="button" class="btn btn-line" data-pick="qa:qbugs">Выбрать</button>
+          </article>
+          <article class="plan">
+            <div class="plan-top"><h3>Проверка на лаги</h3></div>
+            <p class="plan-desc">Замерю загрузку, задержку отклика и плавность прокрутки. Проверю, где пользователь вынужден ждать.</p>
+            <div class="price"><span class="from">от</span>4&nbsp;800<span class="cur">₽</span></div>
+            <p class="market"><s>ориентир 8&nbsp;000 ₽</s><span class="save">−40%</span></p>
+            <p class="plan-meta">5 ч работы · До трёх страниц или экранов</p>
+            <ul class="ticks"><li>Замеры времени, условия проверки и рекомендации</li></ul>
+            <button type="button" class="btn btn-line" data-pick="qa:qlag">Выбрать</button>
+          </article>
+          <article class="plan">
+            <div class="plan-top"><h3>Тестирование ПО</h3></div>
+            <p class="plan-desc">Проверю основные функции программы, обработку неверного ввода и сохранение данных. Платформу согласуем до старта.</p>
+            <div class="price"><span class="from">от</span>9&nbsp;600<span class="cur">₽</span></div>
+            <p class="market"><s>ориентир 16&nbsp;000 ₽</s><span class="save">−40%</span></p>
+            <p class="plan-meta">10 ч работы · Одна сборка, до восьми сценариев</p>
+            <ul class="ticks"><li>Чек-лист, баг-репорты и итог по каждому сценарию</li></ul>
+            <button type="button" class="btn btn-line" data-pick="qa:qsoft">Выбрать</button>
+          </article>
+        </div>
+      </div>
       <div class="panel" id="p-landing" role="tabpanel" aria-labelledby="t-landing">
         <div class="plans four">
           <article class="plan rv" style="--i:0">
@@ -916,6 +950,7 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
               <label class="opt"><input type="radio" name="svc" id="svc-landing" value="landing" checked><span class="opt-box"><span class="opt-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="opt-txt"><b>Лендинг</b><small>от 5&nbsp;000&nbsp;₽ · 3–10 дней</small></span></span></label>
               <label class="opt"><input type="radio" name="svc" id="svc-site" value="site"><span class="opt-box"><span class="opt-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12h6l-1 4h-4z"/></svg></span><span class="opt-txt"><b>Сайт или магазин</b><small>от 21&nbsp;000&nbsp;₽ · −30% к рынку</small></span></span></label>
               <label class="opt"><input type="radio" name="svc" id="svc-ai" value="ai"><span class="opt-box"><span class="opt-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4"/><circle cx="9.5" cy="12.5" r=".9" fill="currentColor"/><circle cx="14.5" cy="12.5" r=".9" fill="currentColor"/></svg></span><span class="opt-txt"><b>ИИ-бот</b><small>от 14&nbsp;000&nbsp;₽ · −30% к рынку</small></span></span></label>
+              <label class="opt"><input type="radio" name="svc" id="svc-qa" value="qa"><span class="opt-box"><span class="opt-txt"><b>Тестирование сайтов и ПО</b><small>Баги, лаги и проверка функций · от 2 880 ₽</small></span></span></label>
               <label class="opt"><input type="radio" name="svc" id="svc-sec" value="sec"><span class="opt-box"><span class="opt-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg></span><span class="opt-txt"><b>Тест на взлом</b><small>от 10&nbsp;000&nbsp;₽ · отчёт за 2 дня</small></span></span></label>
             </div>
           </fieldset>
@@ -1105,6 +1140,10 @@ tabs.forEach(function(b,i){
   b.addEventListener('click',function(){selTab(b.id)});
   b.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();var n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];selTab(n.id,true)});
 });
+function showQA(){selTab('t-qa');document.getElementById('qa').scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',function(){if(location.hash==='#qa')showQA()});
+$$('a[href="#qa"]').forEach(function(a){a.addEventListener('click',showQA)});
+if(location.hash==='#qa')showQA();
 moveInk();fontsReady(moveInk);window.addEventListener('resize',moveInk);
 $$('[data-tab]').forEach(function(a){a.addEventListener('click',function(){selTab('t-'+a.getAttribute('data-tab'))})});
 
@@ -1160,6 +1199,7 @@ var D={
     {id:'a14',name:'Бот для заявок',price:14000,market:20000,d:[5,5],note:'Telegram или WhatsApp'},
     {id:'a56',name:'ИИ-бот для Telegram или сайта',price:56000,market:80000,d:[10,14],note:'отвечает как менеджер',top:1},
     {id:'a140',name:'ИИ-бот на 3 канала + CRM',price:140000,market:200000,d:[21,30],note:'Telegram, VK, MAX или сайт'}]},
+  qa:{name:'Тестирование сайтов и ПО',free:'оценка объёма проверки',pay:'по договору',hint:'Согласуем сценарии и окружение перед проверкой.',packs:[{"id": "qbugs", "name": "Проверка на баги", "price": 2880, "market": 4800, "d": [1, 1], "note": "До трёх сценариев на сайте"}, {"id": "qlag", "name": "Проверка на лаги", "price": 4800, "market": 8000, "d": [2, 2], "note": "До трёх страниц или экранов"}, {"id": "qsoft", "name": "Тестирование ПО", "price": 9600, "market": 16000, "d": [3, 3], "note": "Одна сборка, до восьми сценариев"}]},
   sec:{name:'Тест на взлом',free:'оценка объёма работ',pay:'50% до начала, 50% после отчёта',hint:'Сначала бесплатно оценю объём работ.',packs:[
     {id:'x10',name:'Экспресс-проверка',price:10000,d:[2,2],note:'сканирование и ручная проверка'},
     {id:'x42',name:'Тест на взлом сайта',price:42000,market:60000,d:[5,7],note:'ручной пентест',top:1},
@@ -1194,10 +1234,11 @@ function renderPacks(){
     var price=(S.svc!=='landing'?'<small>от</small> ':'')+money(p.price)+' ₽';
     return '<label class="opt"><input type="radio" name="pack" id="pack-'+p.id+'" value="'+p.id+'"'+(p.id===S.pack?' checked':'')+'>'+
       '<span class="opt-box"><span class="opt-txt"><b>'+p.name+(p.top?'<em>чаще берут</em>':'')+'</b><small>'+p.note+' · '+days(p.d)+'</small></span>'+
-      '<span class="opt-price"><span>'+price+'</span>'+(p.market?'<s>рынок '+money(p.market)+' ₽</s>':'')+'</span></span></label>';
+      '<span class="opt-price"><span>'+price+'</span>'+(p.market?'<s>'+(S.svc==='qa'?'ориентир ':'рынок ')+money(p.market)+' ₽</s>':'')+'</span></span></label>';
   }).join('');
 }
 function renderAdds(){
+  if(S.svc==='qa'){$('#addOpts').textContent='Отчёт включён в стоимость. На следующем шаге укажите, что нужно проверить.';return}
   $('#addOpts').innerHTML=addsFor().map(function(a){
     var pr=a.pct?'+'+a.pct+'%':(a.price?'+'+money(a.price)+' ₽':a.label);
     return '<label class="opt"><input type="checkbox" name="add" id="add-'+a.id+'" value="'+a.id+'"'+(S.adds[a.id]?' checked':'')+'>'+
@@ -1219,7 +1260,7 @@ function renderBill(){
   var rows='<div><dt>'+packLabel(p)+'</dt><dd>'+(c.from?'от ':'')+money(p.price)+' ₽</dd></div>';
   c.list.forEach(function(a){rows+='<div><dt>'+a.name+'</dt><dd>'+(a.price?'+'+money(a.price)+' ₽':a.label)+'</dd></div>'});
   if(c.fast)rows+='<div><dt>Срочно</dt><dd>+30%</dd></div>';
-  if(p.market)rows+='<div class="saving"><dt>Экономия к рынку</dt><dd>−'+money(p.market-p.price)+' ₽</dd></div>';
+  if(p.market)rows+='<div class="saving"><dt>'+(S.svc==='qa'?'Экономия к ориентиру':'Экономия к рынку')+'</dt><dd>−'+money(p.market-p.price)+' ₽</dd></div>';
   $('#billRows').innerHTML=rows;
   $('#billDays').textContent=days(c.d);$('#billFree').textContent=s.free;$('#billPay').textContent=s.pay;$('#billHint').textContent=s.hint;
   tweenTo(c.total,c.from);
