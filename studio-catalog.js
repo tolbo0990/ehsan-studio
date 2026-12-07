@@ -88,6 +88,11 @@ var D={
     {id:'x42',name:'Тест на взлом сайта',price:42000,market:60000,d:[5,7],note:'ручной пентест',top:1},
     {id:'x105',name:'Полный пентест по OWASP',price:105000,market:150000,d:[10,14],note:'отчёт и повторная проверка'}]}
 };
+const customPrice='По договорённости';
+Object.values(D).forEach(service=>service.packs.push({
+  id:'custom',name:'Свой вариант',price:null,d:null,note:'Опишите задачу для индивидуальной оценки'
+}));
+function isCustom(state=S){return state.pack==='custom'}
 var ADDS=[
   {id:'copy',name:'Тексты под ключ',hint:'Напишу продающие тексты и подберу фото',price:3000,on:['landing','site'],excl:['l15','l20']},
   {id:'pay',name:'Онлайн-оплата',hint:'Оплата картой и по СБП прямо на сайте',price:5000,on:['landing','site'],excl:['l20','s105']},
@@ -103,10 +108,11 @@ var shown=15000,tw=0;
 
 function svc(){return D[S.svc]}
 function pack(){var ps=svc().packs;for(var i=0;i<ps.length;i++){if(ps[i].id===S.pack)return ps[i]}return ps[0]}
-function packLabel(p){return S.svc==='landing'?'Лендинг «'+p.name+'»':p.name}
-function addsFor(state=S){var pid=state.pack;return ADDS.filter(function(a){return a.on.indexOf(state.svc)>-1&&(!a.excl||a.excl.indexOf(pid)<0)})}
+function packLabel(p){return S.svc==='landing'&&p.id!=='custom'?'Лендинг «'+p.name+'»':p.name}
+function addsFor(state=S){var pid=state.pack;if(isCustom(state))return [];return ADDS.filter(function(a){return a.on.indexOf(state.svc)>-1&&(!a.excl||a.excl.indexOf(pid)<0)})}
 function calc(state=S){
   var p=D[state.svc].packs.find(item=>item.id===state.pack),sum=p.price,fast=false,list=[];
+  if(isCustom(state))return {p:p,list:list,fast:false,total:null,d:null,from:false};
   addsFor(state).forEach(function(a){if(!state.adds[a.id])return;if(a.pct){fast=true;return}list.push(a);sum+=a.price||0});
   var total=fast?Math.round(sum*1.3):sum;
   var d=fast?[Math.ceil(p.d[0]/2),Math.ceil(p.d[1]/2)]:p.d.slice();
@@ -114,13 +120,15 @@ function calc(state=S){
 }
 function renderPacks(){
   $('#packOpts').innerHTML=svc().packs.map(function(p){
-    var price=(S.svc!=='landing'?'<small>от</small> ':'')+money(p.price)+' ₽';
+    var price=p.id==='custom'?customPrice:(S.svc!=='landing'?'<small>от</small> ':'')+money(p.price)+' ₽';
     return '<label class="opt"><input type="radio" name="pack" id="pack-'+p.id+'" value="'+p.id+'"'+(p.id===S.pack?' checked':'')+'>'+
-      '<span class="opt-box"><span class="opt-txt"><b>'+p.name+(p.top?'<em>чаще берут</em>':'')+'</b><small>'+p.note+' · '+days(p.d)+'</small></span>'+
+      '<span class="opt-box"><span class="opt-txt"><b>'+p.name+(p.top?'<em>чаще берут</em>':'')+'</b><small>'+p.note+(p.d?' · '+days(p.d):'')+'</small></span>'+
       '<span class="opt-price"><span>'+price+'</span>'+(p.market?'<s>'+(S.svc==='qa'?'ориентир ':'рынок ')+money(p.market)+' ₽</s>':'')+'</span></span></label>';
   }).join('');
 }
 function renderAdds(){
+  if(editing!==null)stepEls[2].hidden=isCustom();
+  if(isCustom()){$('#addOpts').textContent='Дополнения и сроки обсудим после описания задачи.';return}
   if(S.svc==='qa'){$('#addOpts').textContent='Отчёт включён в стоимость. На следующем шаге укажите, что нужно проверить.';return}
   $('#addOpts').innerHTML=addsFor().map(function(a){
     var pr=a.pct?'+'+a.pct+'%':(a.price?'+'+money(a.price)+' ₽':a.label);
@@ -132,7 +140,7 @@ function setTotal(txt){$('#billTotal').textContent=txt;$('#miniTotal').textConte
 function tweenTo(v,from){
   var pre=from?'от ':'';cancelAnimationFrame(tw);
   if(RM||shown===v){shown=v;setTotal(pre+money(v)+' ₽');$('#liveTotal').textContent='Итого '+pre+money(v)+' рублей';return}
-  var a=shown,t0=null,DUR=520;
+  var a=Number.isFinite(shown)?shown:v,t0=null,DUR=520;
   function f(ts){if(t0===null)t0=ts;var q=Math.min(1,(ts-t0)/DUR),e=1-Math.pow(1-q,3);
     setTotal(pre+money(Math.round((a+(v-a)*e)/100)*100)+' ₽');
     if(q<1){tw=requestAnimationFrame(f)}else{shown=v;setTotal(pre+money(v)+' ₽');$('#liveTotal').textContent='Итого '+pre+money(v)+' рублей'}}
@@ -140,6 +148,18 @@ function tweenTo(v,from){
 }
 function renderBill(){
   var c=calc(),p=c.p,s=svc();
+  if(isCustom()){
+    cancelAnimationFrame(tw);shown=NaN;
+    const row=document.createElement('div'), label=document.createElement('dt'), price=document.createElement('dd');
+    label.textContent=s.name+' · '+p.name;price.textContent=customPrice;
+    row.append(label,price);$('#billRows').replaceChildren(row);
+    setTotal(customPrice);$('#billDays').textContent='После обсуждения';
+    $('#billFree').textContent='Первичное обсуждение';
+    $('#billPay').textContent='Согласуем после оценки';
+    $('#billHint').textContent='Расскажите о задаче. Сайт не выставляет счёт.';
+    $('#liveTotal').textContent='Цена по договорённости';
+    return;
+  }
   var rows='<div><dt>'+packLabel(p)+'</dt><dd>'+(c.from?'от ':'')+money(p.price)+' ₽</dd></div>';
   c.list.forEach(function(a){rows+='<div><dt>'+a.name+'</dt><dd>'+(a.price?'+'+money(a.price)+' ₽':a.label)+'</dd></div>'});
   if(c.fast)rows+='<div><dt>Срочно</dt><dd>+30%</dd></div>';
@@ -156,33 +176,51 @@ function goStep(n,dir){
   prevBtn.disabled=n===1;
   nextBtn.innerHTML=(n===4?(editing?'Сохранить изменения ':'Добавить в корзину '):'Далее ')+ARROW;
 }
-prevBtn.addEventListener('click',function(){goStep(S.step-1,-1)});
-nextBtn.addEventListener('click',function(){if(S.step<4)goStep(S.step+1,1);else build()});
+prevBtn.addEventListener('click',function(){goStep(isCustom()&&S.step===4?2:S.step-1,-1)});
+nextBtn.addEventListener('click',function(){if(S.step<4)goStep(isCustom()&&S.step===2?4:S.step+1,1);else build()});
 $('#cfg').addEventListener('change',function(e){
   var t=e.target;
   if(t.name==='svc'){S.svc=t.value;var ps=svc().packs,top=ps.filter(function(p){return p.top})[0]||ps[0];S.pack=top.id;renderPacks();renderAdds();renderBill()}
-  else if(t.name==='pack'){S.pack=t.value;renderAdds();renderBill()}
+  else if(t.name==='pack'){S.pack=t.value;S.adds={};clearFormError();renderAdds();renderBill()}
   else if(t.name==='add'){S.adds[t.value]=t.checked;renderBill()}
 });
 $('#cfg').addEventListener('submit',function(e){e.preventDefault()});
+$('#f-msg').addEventListener('input',clearFormError);
 $$('[data-pick]').forEach(function(b){
   b.addEventListener('click',function(){
     if(editing!==null)resetOrder();
     S.adds={};var v=b.getAttribute('data-pick').split(':');S.svc=v[0];S.pack=v[1];
     var r=document.getElementById('svc-'+v[0]);if(r)r.checked=true;
-    renderPacks();renderAdds();renderBill();goStep(3,1);
+    clearFormError();renderPacks();renderAdds();renderBill();goStep(isCustom()?4:3,1);
     $('#h-order').focus({preventScroll:true});
-    if(b.tagName!=='A')$('#zakaz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+    if(b.tagName!=='A')$('#zakaz').scrollIntoView({behavior:isCustom()||RM?'instant':'smooth',block:'start'});
   });
 });
-function val(id){return (document.getElementById(id).value||'').trim()}
+function val(id){return cleanText(document.getElementById(id).value,LIMITS[id]).trim()}
 const cartKey='ehsan-studio.cart.v1';
-const fields=['f-name','f-biz','f-link','f-msg'];
+const LIMITS={'f-name':80,'f-biz':100,'f-link':240,'f-msg':520};
+const fields=Object.keys(LIMITS);
+function cleanText(value,limit){
+  if(typeof value!=='string')return '';
+  return Array.from(value).slice(0,limit).map(ch=>ch.length===1&&ch.charCodeAt(0)>=0xD800&&ch.charCodeAt(0)<=0xDFFF?'�':ch).join('');
+}
+function clearFormError(){$('#f-err').hidden=true;$('#f-msg').removeAttribute('aria-invalid')}
+function showFormError(text){$('#f-err').textContent=text;$('#f-err').hidden=false;$('#f-msg').setAttribute('aria-invalid','true');$('#f-msg').focus()}
+
 let editing=null;
 function readCart(){
   try{
     const rows=JSON.parse(localStorage.getItem(cartKey)||'[]');
-    return Array.isArray(rows)?rows.filter(row=>row && typeof row.id==='string' && Object.hasOwn(D,row.svc) && D[row.svc].packs.some(p=>p.id===row.pack) && row.adds && row.fields && Number.isSafeInteger(row.qty) && row.qty>=1 && row.qty<=99):[];
+    if(!Array.isArray(rows))return [];
+    const used=new Set();
+    return rows.filter(row=>{
+      if(!row||typeof row.id!=='string'||row.id.length>120||used.has(row.id)||typeof row.svc!=='string'||!Object.hasOwn(D,row.svc)||!D[row.svc].packs.some(p=>p.id===row.pack)||!Number.isSafeInteger(row.qty)||row.qty<1||row.qty>99)return false;
+      used.add(row.id);return true;
+    }).map(row=>({
+      id:row.id,svc:row.svc,pack:row.pack,qty:row.qty,
+      adds:Object.fromEntries(addsFor(row).filter(a=>row.adds?.[a.id]===true).map(a=>[a.id,true])),
+      fields:Object.fromEntries(fields.map(key=>[key,cleanText(row.fields?.[key],LIMITS[key])]))
+    }));
   }catch(e){return []}
 }
 let cart=readCart();
@@ -193,7 +231,7 @@ function persist(){
 }
 function rub(n){return money(n)+' ₽'}
 function breakdown(c){
-  const lines=[c.p.name+' — '+rub(c.p.price)];
+  const lines=[c.p.name+' — '+(c.total===null?'цена по договорённости':rub(c.p.price))];
   c.list.forEach(a=>lines.push(a.name+' — '+(a.price?rub(a.price):'по согласованию, отдельно')));
   if(c.fast)lines.push('Срочность — '+rub(c.total-c.p.price-c.list.reduce((sum,a)=>sum+(a.price||0),0)));
   return lines;
@@ -204,16 +242,16 @@ function payment(total){
 }
 function renderCart(){
   const list=$('#cartItems');list.replaceChildren();
-  let total=0;const message=['Здравствуйте! Хочу согласовать заказ.'];
+  let total=0,fixedQty=0,customQty=0;const message=['Здравствуйте! Хочу согласовать заказ.'];
   function element(tag,text,parent){const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el}
   cart.forEach((row,index)=>{
-    const c=calc(row),subtotal=c.total*row.qty;
-    total+=subtotal;
+    const c=calc(row),subtotal=c.total===null?null:c.total*row.qty;
+    if(subtotal===null)customQty+=row.qty;else{total+=subtotal;fixedQty+=row.qty;}
     const card=element('article','',list);card.className='cart-item';
     element('h3',D[row.svc].name+' · '+c.p.name,card);
     const lines=breakdown(c);
     element('p',lines.join('\n'),card);
-    const summary=row.qty+' × '+rub(c.total)+' = '+rub(subtotal);
+    const summary=subtotal===null?'Количество: '+row.qty+' · срок после обсуждения':row.qty+' × '+rub(c.total)+' = '+rub(subtotal);
     element('strong',summary,card);
     message.push('',(index+1)+'. '+D[row.svc].name+' · '+c.p.name,...lines,summary);
     const captions=['Имя','Компания','Ссылка','Комментарий'];
@@ -224,7 +262,7 @@ function renderCart(){
     element('span',row.qty+' шт.',controls);
     action('+',()=>{row.qty++;persist()},row.qty===99).setAttribute('aria-label','Увеличить количество: '+c.p.name);
     action('Изменить',()=>{
-      editing=row.id;S.svc=row.svc;S.pack=row.pack;S.adds={...row.adds};
+      clearFormError();editing=row.id;S.svc=row.svc;S.pack=row.pack;S.adds={...row.adds};
       fields.forEach(key=>document.getElementById(key).value=row.fields[key]||'');
       $('#svc-'+row.svc).checked=true;renderPacks();renderAdds();renderBill();
       setEditing(true);
@@ -235,11 +273,22 @@ function renderCart(){
   });
   const count=cart.reduce((sum,row)=>sum+row.qty,0);
   $('#cartCount').textContent=count;$('#cartEmpty').hidden=!!count;$('#cartSummary').hidden=!count;
-  const amounts=payment(total);$('#cartTotal').textContent=rub(total);$('#cartSplit').textContent=amounts.join('\n');
-  message.push('','Расчётная стоимость — '+rub(total),...amounts);
+  const amounts=fixedQty?payment(total):[];
+  const label=customQty&&fixedQty?'Итого по готовым пакетам':customQty?'Стоимость:':'Расчётная стоимость';
+  const display=customQty&&!fixedQty?'по договорённости':rub(total);
+  const customLine=customQty&&fixedQty?'Индивидуальные позиции не входят в сумму и аванс.':customQty?'Цену, сроки и условия оплаты согласуем отдельно.':'';
+  $('#cartTotalLabel').textContent=label;$('#cartTotal').textContent=display;
+  $('#cartSplit').textContent=[...amounts,customLine].filter(Boolean).join('\n');
+  message.push('',label.replace(/:$/,'')+' — '+display,...amounts);
+  if(customLine)message.push(customLine);
   const text=message.join('\n');$('#cartText').textContent=text;
-  $('#cartWA').href='https://wa.me/79966004550?text='+encodeURIComponent(text);
-  $('#cartTG').href='https://t.me/Ehsandin8?text='+encodeURIComponent(text);
+  const encoded=encodeURIComponent(text);
+  const long=encoded.length>3600;
+  $('#cartLinkNote').hidden=!long;
+  for(const [selector,url] of [['#cartWA','https://wa.me/79966004550'],['#cartTG','https://t.me/Ehsandin8']]){
+    const link=$(selector);link.hidden=long;
+    if(long)link.removeAttribute('href');else link.href=url+'?text='+encoded;
+  }
 }
 function setEditing(active){
   $('.cfg-progress').hidden=active;
@@ -250,7 +299,7 @@ function setEditing(active){
   $('#cartEditing').hidden=!active;
   $('#cartWA').parentElement.hidden=active;
   $('#h-order').textContent=active?'Редактирование позиции':'Настройки заказа';
-  if(active)stepEls.forEach(el=>{el.hidden=false;el.classList.remove('fwd','back')});
+  if(active)stepEls.forEach(el=>{el.hidden=isCustom()&&+el.dataset.step===3;el.classList.remove('fwd','back')});
   else goStep(S.step,1);
 }
 function endEdit(){
@@ -260,12 +309,18 @@ function endEdit(){
 }
 function resetOrder(){
   endEdit();
+  clearFormError();
   S.adds={};
   fields.forEach(key=>document.getElementById(key).value='');
   renderAdds();renderBill();goStep(1,1);
 }
 function build(){
   const contact=Object.fromEntries(fields.map(key=>[key,val(key)]));
+  if(isCustom()&&!contact['f-msg']){
+    if(editing===null)goStep(4,1);
+    showFormError('Опишите задачу, чтобы согласовать цену и срок.');
+    return;
+  }
   const existing=cart.find(row=>row.id===editing);
   const row={id:existing?existing.id:crypto.randomUUID(),qty:existing?existing.qty:1,svc:S.svc,pack:S.pack,adds:{...S.adds},fields:contact};
   if(existing)cart[cart.indexOf(existing)]=row;else cart.push(row);

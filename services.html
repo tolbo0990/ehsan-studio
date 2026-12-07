@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Услуги и цены · Ehsan Studio</title>
 <meta name="description" content="Единый каталог сайтов, Telegram-ботов и тестирования. Выберите услугу и соберите заявку в корзине.">
@@ -22,9 +24,9 @@
 <link rel="preload" href="./fonts/geologica-cyrillic-shrp-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Ehsan Studio", "url": "https://tolbo0990.github.io/ehsan-studio/", "logo": "https://tolbo0990.github.io/ehsan-studio/favicon.svg", "image": "https://tolbo0990.github.io/ehsan-studio/og.png", "description": "Разработка сайтов, лендингов и ИИ-ботов, тест на взлом сайтов. 5 лет опыта.", "sameAs": ["https://t.me/Ehsandin8", "https://instagram.com/tolbonov9"], "contactPoint": {"@type": "ContactPoint", "telephone": "+7-996-600-45-50", "contactType": "sales", "availableLanguage": ["ru"]}}</script>
-<link rel="stylesheet" href="./studio.css?v=multi1">
+<link rel="stylesheet" href="./studio.css?v=custom2">
 <script src="./studio.js?v=multi1" defer></script>
-<script src="./studio-catalog.js?v=multi1" defer></script>
+<script src="./studio-catalog.js?v=custom2" defer></script>
 </head>
 <body data-page="services">
 <a class="skip-site" href="#start">К содержанию</a>
@@ -92,6 +94,12 @@
                 <ul class="ticks"><li>Чек-лист, баг-репорты и итог по каждому сценарию</li></ul>
                 <button type="button" class="btn btn-line" data-pick="qa:qsoft">Выбрать</button>
               </article>
+              <article class="plan">
+                <div class="plan-top"><h3>Свой вариант</h3></div>
+                <p class="plan-desc">Опишите, что проверить: сайт, программу, устройства и важные сценарии.</p>
+                <p class="plan-meta"><strong>Цена по договорённости</strong>. Срок после обсуждения.</p>
+                <button class="btn btn-line" type="button" data-pick="qa:custom">Описать задачу</button>
+              </article>
             </div>
           </div>
           <div class="panel" id="p-landing" role="tabpanel" aria-labelledby="t-landing">
@@ -128,6 +136,12 @@
                 <ul class="ticks"><li>Уникальный дизайн и сложные анимации</li><li>Онлайн-оплата или запись</li><li>Заявки в CRM или таблицу</li><li>Тексты и подбор фото</li></ul>
                 <button class="btn btn-line" type="button" data-pick="landing:l20">Выбрать</button>
               </article>
+              <article class="plan">
+                <div class="plan-top"><h3>Свой вариант</h3></div>
+                <p class="plan-desc">Расскажите о продукте и о том, что посетитель должен сделать на странице.</p>
+                <p class="plan-meta"><strong>Цена по договорённости</strong>. Срок после обсуждения.</p>
+                <button class="btn btn-line" type="button" data-pick="landing:custom">Описать задачу</button>
+              </article>
             </div>
             <p class="market-note">Средняя цена лендинга на рынке: 30&nbsp;000–80&nbsp;000&nbsp;₽.</p>
           </div>
@@ -160,6 +174,12 @@
                 <p class="plan-meta">каталог и оплата · 21–30 дней</p>
                 <ul class="ticks"><li>Каталог, фильтры, корзина</li><li>Оплата картой и по СБП</li><li>Доставка и заказы в Telegram</li><li>Админка без программиста</li></ul>
                 <button class="btn btn-line" type="button" data-pick="site:s105">Выбрать</button>
+              </article>
+              <article class="plan">
+                <div class="plan-top"><h3>Свой вариант</h3></div>
+                <p class="plan-desc">Опишите нужные страницы, каталог, личный кабинет или интеграции.</p>
+                <p class="plan-meta"><strong>Цена по договорённости</strong>. Срок после обсуждения.</p>
+                <button class="btn btn-line" type="button" data-pick="site:custom">Описать задачу</button>
               </article>
             </div>
           </div>
@@ -209,6 +229,12 @@
                 <ul class="ticks"><li>Единая база клиентов</li><li>Рассылки и напоминания</li><li>Аналитика по заявкам</li></ul>
                 <button class="btn btn-line" type="button" data-pick="ai:a140">Выбрать</button>
               </article>
+              <article class="plan">
+                <div class="plan-top"><h3>Свой вариант</h3></div>
+                <p class="plan-desc">Расскажите, что бот должен делать и откуда получать данные.</p>
+                <p class="plan-meta"><strong>Цена по договорённости</strong>. Срок после обсуждения.</p>
+                <button class="btn btn-line" type="button" data-pick="ai:custom">Описать задачу</button>
+              </article>
             </div>
           </div>
 
@@ -240,6 +266,12 @@
                 <p class="plan-meta">веб-приложение или API · 10–14 дней</p>
                 <ul class="ticks"><li>Проверка приложения целиком</li><li>Методика OWASP</li><li>Отчёт и повторная проверка после исправлений</li></ul>
                 <button class="btn btn-line" type="button" data-pick="sec:x105">Выбрать</button>
+              </article>
+              <article class="plan">
+                <div class="plan-top"><h3>Свой вариант</h3></div>
+                <p class="plan-desc">Опишите задачу по защите сайта. Согласуем объём только с владельцем или его представителем.</p>
+                <p class="plan-meta"><strong>Цена по договорённости</strong>. Срок после обсуждения.</p>
+                <button class="btn btn-line" type="button" data-pick="sec:custom">Описать задачу</button>
               </article>
             </div>
             <details class="security-details" id="bezopasnost">
@@ -312,8 +344,8 @@
                     <label class="field" for="f-biz">Название бизнеса<input id="f-biz" name="biz" autocomplete="organization" placeholder="Салон «Лаванда»" maxlength="100"></label>
                     <label class="field full" for="f-link">Сайт или Instagram<input id="f-link" name="link" placeholder="site.ru или @account" maxlength="240"></label>
 
-                    <label class="field full" for="f-msg">Комментарий<textarea id="f-msg" name="msg" placeholder="Опишите задачу или правки" maxlength="520"></textarea></label>
-                    <p class="err full" id="f-err" role="alert" hidden>Напишите имя или название бизнеса. Так я пойму, к кому обращаться.</p>
+                    <label class="field full" for="f-msg">Комментарий<textarea id="f-msg" name="msg" placeholder="Опишите задачу или правки" maxlength="520" aria-describedby="f-err"></textarea></label>
+                    <p class="err full" id="f-err" role="alert" hidden>Опишите задачу, чтобы согласовать цену и срок.</p>
                   </div>
                 </fieldset>
 
@@ -351,13 +383,13 @@
           <p id="cartEmpty">Пока пусто. Выберите услугу и нажмите «Добавить в корзину».</p>
           <div id="cartItems"></div>
           <p id="cartEditing" role="status" hidden>Сохраните изменения или отмените редактирование перед отправкой.</p>
-          <div id="cartSummary" hidden><h3>Расчётная стоимость <strong id="cartTotal"></strong></h3><p id="cartSplit"></p>
+          <div id="cartSummary" hidden><h3><span id="cartTotalLabel">Расчётная стоимость</span> <strong id="cartTotal"></strong></h3><p id="cartSplit"></p><p id="cartLinkNote" role="status" hidden>Заявка слишком длинная для ссылки. Скопируйте её и вставьте в мессенджер.</p>
             <p>Откройте черновик в мессенджере, проверьте текст и отправьте его сами. Сайт ничего не списывает.</p>
-            <div class="cart-controls"><a id="cartWA" class="btn btn-signal" target="_blank" rel="noopener">Открыть в WhatsApp</a><a id="cartTG" class="btn btn-line" target="_blank" rel="noopener">Открыть в Telegram</a>
+            <div class="cart-controls"><a id="cartWA" class="btn btn-signal" target="_blank" rel="noopener noreferrer">Открыть в WhatsApp</a><a id="cartTG" class="btn btn-line" target="_blank" rel="noopener noreferrer">Открыть в Telegram</a>
             <button id="copyCart" class="btn btn-line" type="button">Скопировать заявку</button></div><details><summary>Текст заявки</summary><pre id="cartText"></pre></details>
           </div>
           <a href="#uslugi" class="btn btn-line" id="shopMore">К выбору услуг</a>
-          <p id="cartNotice" role="status">Корзина сохраняется в этом браузере. Личные данные указывайте только если они нужны для связи.</p>
+          <p id="cartNotice" role="status">Корзина сохраняется в этом браузере. Не вводите пароли, банковские данные и ключи доступа.</p>
         </aside>
 
       </div>

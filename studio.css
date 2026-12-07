@@ -563,3 +563,8 @@ details[open] .pm::before,details[open] .pm::after{background:var(--signal-ink)}
   .service-cart{position:sticky;top:88px;max-height:calc(100vh - 106px);max-height:calc(100dvh - 106px);overflow:auto;overscroll-behavior:contain}
 }
 @media(max-width:540px){#siteMenu nav{right:0;width:min(215px,calc(100vw - 32px))}}
+/* Long quote labels and comments must not widen the phone viewport. */
+@media(max-width:590px){
+ html{overflow-x:clip}
+ #billTotal,#cartTotal,.cart-item,.opt-price,.rows dd{min-width:0;overflow-wrap:anywhere}
+}
