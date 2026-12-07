@@ -1,0 +1,38 @@
+/* The price gets its own grid track. Do not rely on flex shrink for nowrap text. */
+#cfg .opts { container-type:inline-size }
+#cfg .opt { min-inline-size:0 }
+#cfg .opt-box { min-inline-size:0 }
+#cfg .opt-txt { max-inline-size:100%; overflow-wrap:anywhere }
+#cfg .opt-txt em { display:inline-block; max-inline-size:100%; white-space:normal; line-height:1.25; vertical-align:baseline }
+#packOpts .opt-box,
+#addOpts .opt-box {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  column-gap:16px;
+  row-gap:8px;
+  align-content:center;
+  padding-inline-end:48px;
+}
+#packOpts .opt-price,
+#addOpts .opt-price {
+  min-inline-size:0;
+  max-inline-size:100%;
+  margin-inline-start:0;
+  align-items:flex-start;
+  text-align:start;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.3;
+}
+#cfg .opt-price > * {
+  min-inline-size:0;
+  max-inline-size:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.35;
+}
+@container (min-width:500px){
+  #packOpts .opt-box { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) }
+  #packOpts .opt-price { align-items:flex-end; text-align:end }
+}
+#cfg .opt { scroll-margin-block:85px 20px }
