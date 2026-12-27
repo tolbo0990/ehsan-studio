@@ -1,0 +1,109 @@
+/* Shared EE interface tokens; customer showcase artwork retains its own identity. */
+:root,:root[data-theme="light"]{
+ --ee-bg:#f3f6fb;--ee-surface:#ffffff;--ee-border:#c7d3e3;--ee-text:#12213a;--ee-muted:#475569;--ee-accent:#174ea6;--ee-on-accent:#ffffff;--ee-accent-soft:#e5edfa;
+ --ee-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ee-mono:ui-monospace,SFMono-Regular,Consolas,monospace;--ee-radius:16px;--ee-space:8px;--ee-control:44px;
+ --paper:var(--ee-bg);--sheet:var(--ee-surface);--ink:var(--ee-text);--ink-2:var(--ee-muted);--rule:var(--ee-border);--blue:var(--ee-accent);--blue-soft:var(--ee-accent-soft);
+ --signal:var(--ee-accent);--signal-ink:var(--ee-on-accent);--display:var(--ee-font);--body:var(--ee-font);--mono:var(--ee-mono);
+ --page:var(--ee-bg);--card:var(--ee-surface);--line:var(--ee-border);--muted:var(--ee-muted);--link:var(--ee-accent);--accent:var(--ee-accent);--soft:var(--ee-accent-soft);
+ --bg:var(--ee-bg);--lime:var(--ee-accent-soft);
+ --theme-border:var(--ee-border);--theme-surface:var(--ee-surface);--theme-ink:var(--ee-text);--theme-muted:var(--ee-muted);--theme-active:var(--ee-accent);--theme-active-ink:var(--ee-on-accent);--theme-focus:var(--ee-accent);
+}
+:root[data-theme="dark"]{
+ --ee-bg:#0f1726;--ee-surface:#1b293d;--ee-border:#344760;--ee-text:#eef3fb;--ee-muted:#b6c4d8;--ee-accent:#9bc7ff;--ee-on-accent:#0f1726;--ee-accent-soft:#283d58;
+ --paper:var(--ee-bg);--sheet:var(--ee-surface);--ink:var(--ee-text);--ink-2:var(--ee-muted);--rule:var(--ee-border);--blue:var(--ee-accent);--blue-soft:var(--ee-accent-soft);
+ --signal:var(--ee-accent);--signal-ink:var(--ee-on-accent);--display:var(--ee-font);--body:var(--ee-font);--mono:var(--ee-mono);
+ --page:var(--ee-bg);--card:var(--ee-surface);--line:var(--ee-border);--muted:var(--ee-muted);--link:var(--ee-accent);--accent:var(--ee-accent);--soft:var(--ee-accent-soft);
+ --bg:var(--ee-bg);--lime:var(--ee-accent-soft);
+ --theme-border:var(--ee-border);--theme-surface:var(--ee-surface);--theme-ink:var(--ee-text);--theme-muted:var(--ee-muted);--theme-active:var(--ee-accent);--theme-active-ink:var(--ee-on-accent);--theme-focus:var(--ee-accent);
+}
+html body{background:var(--ee-bg);color:var(--ee-text);font-family:var(--ee-font);font-size:16px;line-height:1.6}
+html body button,html body input,html body select,html body textarea{font-family:var(--ee-font)}
+html body h1,html body h2,html body h3{font-family:var(--ee-font);font-variation-settings:normal}
+html body .theme-group{gap:8px;border-radius:14px;padding:4px;border-color:var(--ee-border);background:var(--ee-surface)}
+html body .theme-group button{min-height:44px;border-radius:12px}
+html body .locale-picker select{min-height:44px;background:var(--ee-surface);color:var(--ee-text);border:1px solid var(--ee-border);border-radius:12px}
+html[data-theme="dark"] body .locale-picker select{background:var(--ee-surface);color:var(--ee-text);border-color:var(--ee-border)}
+html body .author-project-list li>a{border-radius:16px;background:var(--ee-surface);color:var(--ee-text);border-color:var(--ee-border)}
+html body .author-project-list li>a:hover{border-color:var(--ee-accent)}
+html body .author-project-desc{color:var(--ee-muted)}
+html body .btn{min-height:44px;border-radius:14px;line-height:1.35;white-space:normal;text-align:center}
+html body .btn-sm{min-height:44px;border-radius:12px}
+html body .btn-signal{background:var(--ee-accent);color:var(--ee-on-accent);border-color:var(--ee-accent)}
+html body .btn-line{background:var(--ee-surface);color:var(--ee-text);border-color:var(--ee-border)}
+html body :is(button,a,input,select,textarea):focus-visible{outline:3px solid var(--ee-accent);outline-offset:2px}
+html body .legal-nav{gap:8px 16px}
+html body .legal-nav~article,html body article:has(.meta),html body main:has(.legal-nav) article{border-radius:16px}
+html body .legal-nav a{min-height:44px}
+@media(max-width:430px){html body .theme-group{gap:4px;padding:3px}}
+/* Main GitHub Studio: single shared background, controls and catalogue surfaces. */
+body:not(.studio-main) .top{background:var(--ee-bg)}
+body:not(.studio-main) .plan{border-radius:16px}
+body:not(.studio-main) .plan.top{background:var(--ee-surface);color:var(--ee-text);border-color:var(--ee-accent)}
+body:not(.studio-main) .plan.top :is(.plan-desc,.plan-meta,.market){color:var(--ee-muted)}
+body:not(.studio-main) .plan.top .plan-meta{border-color:var(--ee-border)}
+body:not(.studio-main) .plan.top .save{color:var(--ok);background:var(--ok-soft)}
+body:not(.studio-main) .tabs button{min-height:44px;border-radius:12px}
+body:not(.studio-main) .opt-box{border-radius:14px;min-height:44px}
+body:not(.studio-main) .bill-in{border-radius:16px}
+body:not(.studio-main) .service-cart{background:var(--ee-surface);border-radius:16px}
+body:not(.studio-main) .service-cart .cart-item,body:not(.studio-main) .service-cart #cartSummary{border-radius:14px}
+body:not(.studio-main) #cfg :is(input:not([type="radio"]):not([type="checkbox"]),textarea){font-size:16px;min-height:44px;border-radius:12px}
+body:not(.studio-main) .order-text{font-family:var(--ee-mono)}
+/* Native EE Studio: remove legacy lime/green palette and unify main controls. */
+html body.studio-main,html[data-theme="dark"] body.studio-main{
+ --bg:var(--ee-bg);--ink:var(--ee-text);--muted:var(--ee-muted);--line:var(--ee-border);--lime:var(--ee-accent-soft);
+}
+html body.studio-main header{gap:8px 16px;border-color:var(--ee-border)}
+html body.studio-main .hero{gap:24px}
+html body.studio-main .hero h1 span,html[data-theme="dark"] body.studio-main .hero h1 span{background:var(--ee-accent-soft);color:var(--ee-text)}
+html body.studio-main .dot{background:var(--ee-accent)}
+html body.studio-main .logo,html[data-theme="dark"] body.studio-main .logo{background:var(--ee-accent);color:var(--ee-on-accent)}
+html body.studio-main nav a:hover,html[data-theme="dark"] body.studio-main nav a:hover{color:var(--ee-accent)}
+html body.studio-main .btn,html[data-theme="dark"] body.studio-main .btn,html body.studio-main .btn.lime,html[data-theme="dark"] body.studio-main .btn.lime{background:var(--ee-accent);border-color:var(--ee-accent);color:var(--ee-on-accent);gap:12px;padding:12px 16px}
+html body.studio-main .btn.light,html[data-theme="dark"] body.studio-main .btn.light{background:var(--ee-surface);border-color:var(--ee-border);color:var(--ee-text)}
+html body.studio-main .card,html[data-theme="dark"] body.studio-main .card{background:var(--ee-surface);border:1px solid var(--ee-border);border-radius:16px;padding:24px}
+html body.studio-main .card:hover,html[data-theme="dark"] body.studio-main .card:hover{border-color:var(--ee-accent)}
+html body.studio-main :is(.products,.quote),html[data-theme="dark"] body.studio-main :is(.products,.quote){background:var(--ee-surface);color:var(--ee-text);border:1px solid var(--ee-border);border-radius:16px;gap:24px}
+html body.studio-main :is(.card-bottom,.product-row,.tag),html[data-theme="dark"] body.studio-main :is(.card-bottom,.product-row,.tag){border-color:var(--ee-border)}
+html body.studio-main .icon,html[data-theme="dark"] body.studio-main .icon{background:var(--ee-accent-soft);color:var(--ee-accent);border-radius:14px}
+html body.studio-main :is(.num,.step b,.ribbon,.filter),html[data-theme="dark"] body.studio-main :is(.num,.step b,.ribbon,.filter){color:var(--ee-muted)}
+html body.studio-main .filter,html[data-theme="dark"] body.studio-main .filter{min-height:44px;border-radius:14px;border-color:var(--ee-border);background:var(--ee-surface)}
+html body.studio-main .filter.active,html[data-theme="dark"] body.studio-main .filter.active{background:var(--ee-accent);color:var(--ee-on-accent);border-color:var(--ee-accent)}
+html body.studio-main .arrow{min-width:44px;min-height:44px;flex-shrink:0;color:var(--ee-accent);border-color:var(--ee-border);border-radius:14px}
+html body.studio-main .quote p,html[data-theme="dark"] body.studio-main .quote p,html body.studio-main .quote label,html[data-theme="dark"] body.studio-main .quote label{color:var(--ee-muted)}
+html body.studio-main .quote-help,html[data-theme="dark"] body.studio-main .quote-help,html body.studio-main .quote .price-note,html[data-theme="dark"] body.studio-main .quote .price-note{color:var(--ee-muted)!important}
+html body.studio-main .quote :is(input,select,textarea),html[data-theme="dark"] body.studio-main .quote :is(input,select,textarea){background:var(--ee-bg);color:var(--ee-text);border-color:var(--ee-border);border-radius:12px;font-size:16px}
+html body.studio-main .quote :is(input:not([type="checkbox"]),select,textarea){min-height:44px}
+html body.studio-main .quote input[type="checkbox"]{accent-color:var(--ee-accent);min-width:20px;min-height:20px}
+html body.studio-main .check{min-height:44px}
+html body.studio-main .quote :is(input,textarea)::placeholder,html[data-theme="dark"] body.studio-main .quote :is(input,textarea)::placeholder{color:var(--ee-muted)}
+html body.studio-main .quote .status,html[data-theme="dark"] body.studio-main .quote .status{color:var(--ee-accent)!important}
+html body.studio-main .quote .mini{color:var(--ee-accent)!important}
+html body.studio-main .brand-accent,html[data-theme="dark"] body.studio-main .brand-accent{color:var(--ee-accent)!important}
+html body.studio-main .visual,html[data-theme="dark"] body.studio-main .visual{background:var(--ee-accent-soft);border:1px solid var(--ee-border)}
+html body.studio-main .window,html[data-theme="dark"] body.studio-main .window{background:var(--ee-surface);border-color:var(--ee-border)}
+html body.studio-main .bar,html[data-theme="dark"] body.studio-main .bar,html body.studio-main .orbit,html[data-theme="dark"] body.studio-main .orbit,html body.studio-main .orbit:after,html[data-theme="dark"] body.studio-main .orbit:after{border-color:var(--ee-border)}
+html body.studio-main .bar i,html[data-theme="dark"] body.studio-main .bar i,html body.studio-main .mock-line,html[data-theme="dark"] body.studio-main .mock-line{background:var(--ee-border)}
+html body.studio-main .bar span,html[data-theme="dark"] body.studio-main .bar span{color:var(--ee-muted)}
+html body.studio-main .mock h3 em,html[data-theme="dark"] body.studio-main .mock h3 em{background:var(--ee-accent-soft);color:var(--ee-text)}
+html body.studio-main :is(.float,.mock-button),html[data-theme="dark"] body.studio-main :is(.float,.mock-button){background:var(--ee-accent);color:var(--ee-on-accent)}
+html body.studio-main .asterisk,html[data-theme="dark"] body.studio-main .asterisk{color:var(--ee-accent)}
+html body.studio-main .codebox,html[data-theme="dark"] body.studio-main .codebox{background:#0f1726;color:#eef3fb;font-family:var(--ee-mono)}
+html body.studio-main .codebox b,html body.studio-main .code-comment{color:#9bc7ff!important}
+html body.studio-main summary{min-height:44px;align-items:center}
+@media(max-width:700px){html body.studio-main :is(.quote,.products){padding:16px;gap:24px}html body.studio-main .card{padding:16px}html body.studio-main header>.btn{padding:10px;gap:8px}}
+@media(prefers-reduced-motion:reduce){html body .btn,html body .plan{transition:none}}
+/* Uppermost settings panel, separate from navigation and cart. */
+html body .theme-group{align-items:center;justify-content:center;flex-wrap:nowrap;max-width:100%}
+html body .theme-group .locale-picker{flex:0 1 106px;min-width:90px;border-left:1px solid var(--ee-border);padding-left:5px}
+html body .theme-group .locale-picker select{width:100%;min-width:0}
+@media(max-width:690px){
+ html body .bar>.theme-group,html body .legal-nav>.theme-group,html body.studio-main header>.theme-group{order:-1;flex:1 0 100%;margin:0;justify-content:center;width:100%;min-width:0}
+ html body .theme-group .theme-label{display:none}
+ html body .theme-group button{min-width:76px;padding-inline:8px;flex:0 1 auto}
+}
+@media(max-width:359px){
+ html body .theme-group{gap:3px;padding:3px}
+ html body .theme-group button{min-width:68px;padding-inline:6px}
+ html body .theme-group .locale-picker{flex-basis:96px;min-width:88px;padding-left:3px}
+}
