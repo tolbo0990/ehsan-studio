@@ -107,3 +107,15 @@ html body .theme-group .locale-picker select{width:100%;min-width:0}
  html body .theme-group button{min-width:68px;padding-inline:6px}
  html body .theme-group .locale-picker{flex-basis:96px;min-width:88px;padding-left:3px}
 }
+
+/* Compact legal document links: text only, with broad touch targets. */
+html body footer .ee-legal-links{display:inline-flex;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:0 12px;max-width:100%;min-width:0;color:var(--ee-muted);font:400 14px/1.35 var(--ee-font)}
+html body footer .ee-legal-links a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;max-width:100%;padding:4px 0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow-wrap:anywhere;color:var(--ee-muted);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;font:400 14px/1.35 var(--ee-font)}
+html body footer .ee-legal-links a:hover,html body footer .ee-legal-links a:focus-visible{color:var(--ee-accent)}
+html body footer .ee-legal-links a[aria-current="page"]{color:var(--ee-text)}
+html body .foot{padding-block:16px 24px}
+html body .foot .wrap{align-items:center;gap:4px 12px}
+html body footer .legal-nav{gap:4px 12px}
+html body.studio-main footer{padding-block:16px 24px;gap:8px 16px}
+html body.studio-main .footer-right{gap:4px 12px;align-items:center}
+@media(max-width:690px){html body footer .ee-legal-links{flex:1 1 auto;gap:0 12px}html body footer .legal-nav{align-items:flex-start}}
