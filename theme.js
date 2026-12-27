@@ -9,7 +9,7 @@ function preferred(){return media.matches?'dark':'light'}
 function apply(theme){
   root.dataset.theme=theme;
   for(const button of document.querySelectorAll('[data-theme-choice]')) button.setAttribute('aria-pressed',String(button.dataset.themeChoice===theme));
-  for(const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content=theme==='dark'?'#0A1F3A':'#F2F5F9';
+  for(const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content=theme==='dark'?'#0f1726':'#f3f6fb';
 }
 explicit=read();
 apply(explicit||preferred());
