@@ -27,8 +27,8 @@
 <script src="./theme.js?v=1"></script>
 <link rel="stylesheet" href="./studio.css?v=custom2">
 <link rel="stylesheet" href="./theme.css?v=1"><link rel="stylesheet" href="./projects.css?v=2">
-<script src="./studio.js?v=multi1" defer></script>
-</head>
+<script defer src="./locale-data.js?v=1"></script><script defer src="./locale.js?v=1"></script><script src="./studio.js?v=multi1" defer></script>
+<link rel="stylesheet" href="./locale.css?v=1"></head>
 <body data-page="contacts">
 <a class="skip-site" href="#start">К содержанию</a>
 <header class="top" id="topbar">
@@ -36,11 +36,11 @@
     <a class="logo" href="./" aria-label="Ehsan Studio, главная"><span class="logo-mark" aria-hidden="true">E</span><span class="logo-name">Ehsan<span class="logo-path">/studio</span></span></a>
     <details id="siteMenu"><summary class="btn btn-line btn-sm">☰ Меню</summary>
       <nav aria-label="Меню сайта">
-        <a href="./index.html">Главная</a><a href="./services.html">Услуги и цены</a><a href="./works.html">Примеры работ</a><a href="./contacts.html" aria-current="page">Контакты</a><a href="./index.html#other-projects">Другие проекты автора</a>
+        <a href="./index.html">Главная</a><a href="./services.html">Услуги и цены</a><a href="./works.html">Примеры работ</a><a href="./contacts.html" aria-current="page">Контакты</a>
       </nav>
     </details>
     <a class="btn btn-signal btn-sm" href="./services.html#korzina">Корзина <span id="cartCount" aria-label="Позиций в корзине">0</span></a>
-    <div class="theme-group" data-theme-control role="group" aria-label="Цветовая тема" hidden><span class="theme-label" aria-hidden="true">Тема</span><button type="button" data-theme-choice="light" aria-pressed="false">Светлая</button><button type="button" data-theme-choice="dark" aria-pressed="false">Тёмная</button></div>
+    <div class="theme-group" data-theme-control role="group" aria-label="Оформление и язык" hidden><span class="theme-label" aria-hidden="true">Тема</span><button type="button" data-theme-choice="light" aria-pressed="false">Светлая</button><button type="button" data-theme-choice="dark" aria-pressed="false">Тёмная</button><label class="locale-picker" data-lang-switch><span class="sr-local">Язык сайта</span><select aria-label="Язык сайта" data-studio-lang><option value="ru">Русский</option><option value="tg">Тоҷикӣ</option><option value="en">English</option></select></label></div>
   </div>
   <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </header>
@@ -62,7 +62,7 @@
   </section>
 </main>
 <footer class="foot">
-  <div class="wrap"><span>© 2026 Ehsan Studio</span><span>Сайты · Telegram-боты · Тестирование</span><a href="./privacy.html">Политика конфиденциальности</a><a href="./terms.html">Условия использования</a><a href="./index.html#other-projects">Другие проекты автора</a><a href="#start">Наверх ↑</a></div>
+  <div class="wrap"><span>© 2026 Ehsan Studio</span><span>Сайты · Telegram-боты · Тестирование</span><a href="./privacy.html">Политика конфиденциальности</a><a href="./terms.html">Условия использования</a><a href="#start">Наверх ↑</a></div>
 </footer>
 
 </body>

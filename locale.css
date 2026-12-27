@@ -1,0 +1,7 @@
+.locale-picker{display:inline-flex;min-width:100px;max-width:100%;align-items:center;position:relative}
+.locale-picker select{min-height:44px;width:100%;max-width:100%;font:600 14px/1.2 system-ui,sans-serif;border:1px solid var(--theme-border,#718096);border-radius:10px;padding:8px;color:var(--theme-text,#142138);background:var(--theme-surface,#fff);cursor:pointer}
+html[data-theme="dark"] .locale-picker select{background:#142e4e;color:#f2f5fa;border-color:#8699b0}
+.locale-picker select:focus-visible{outline:3px solid #3579be;outline-offset:2px}
+.sr-local{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.theme-group{flex-wrap:wrap;max-width:100%}
+@media(max-width:430px){.theme-group .theme-label{display:none}.locale-picker{min-width:94px}}
